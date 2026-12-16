@@ -67,13 +67,13 @@ jobs:
                 run: |
                     composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "nesbot/carbon:>=2.62.1" --no-interaction --no-update
                     composer remove --dev "pestphp/pest-plugin-type-coverage" --no-interaction --no-update
-                    composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction
+                    composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-security-blocking
 
             -   name: Install dependencies Laravel 10 to 13
                 if: ${{ contains(matrix.laravel, '10.*') || contains(matrix.laravel, '11.*') || contains(matrix.laravel, '12.*') || contains(matrix.laravel, '13.*') }}
                 run: |
                     composer require "laravel/framework:${{ matrix.laravel }}" "orchestra/testbench:${{ matrix.testbench }}" "nesbot/carbon:>=2.62.1" --no-interaction --no-update
-                    composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction
+                    composer update --${{ matrix.dependency-version }} --prefer-dist --no-interaction --no-security-blocking
 
             -   name: Execute tests
                 run: composer test:coverage
